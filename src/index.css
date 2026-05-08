@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: var(--bg-color);
+  --color-card: var(--card-bg);
+  --color-border: var(--border-color);
+  --color-text-main: var(--text-color);
+}
+
+@layer base {
+  :root {
+    --bg-color: #f5f1e8;
+    --text-color: #1f2937;
+    --card-bg: #f8f4ec;
+    --border-color: #d8cfc0;
+    --secondary-text: #6b7280;
+  }
+
+  .dark {
+    --bg-color: #081028;
+    --text-color: #ffffff;
+    --card-bg: #14213d;
+    --border-color: #334155;
+    --secondary-text: #94a3b8;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin: 0;
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  }
+}
+
+/* Fallback for components that might still use dark: variants */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.leaflet-container {
+  z-index: 10;
+}
+
+.dark .leaflet-layer,
+.dark .leaflet-control-zoom-in,
+.dark .leaflet-control-zoom-out,
+.dark .leaflet-control-attribution {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+}
